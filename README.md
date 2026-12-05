@@ -64,6 +64,8 @@ apple-cards/
 
 | 加入日期 | 模型家族 | 具體變體 | 檔案 |
 |---------|---------|---------|------|
+| 2026-12-05 | Qwen | Qwen4-35B-A3B（reasoning effort: xhigh） | `Qwen/Qwen4-35B-A3B/UD-IQ4-XS/xhigh/apple-card.html` |
+| 2026-12-05 | Qwen | Qwen4-35B-A3B（reasoning effort: high） | `Qwen/Qwen4-35B-A3B/UD-IQ4-XS/high/apple-card.html` |
 | 2026-11-23 | ThinkingMachines | Inkling-2-Mini | `ThinkingMachines/Inkling-2-Mini/index.html` |
 | 2026-10-07 | Qwen | Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S.gguf | `Qwen/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S.gguf/index.html` |
 | 2026-10-01 | OpenBMB | Sharp-MiniCPM5-2B-GGUF | `OpenBMB/Sharp-MiniCPM5-2B-GGUF/index.html` |

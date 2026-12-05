@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>果園筆記 No.01｜蘋果的好處</title>
+<style>
+  :root{
+    --paper:#fffdf4;
+    --ink:#43392e;
+    --ink-soft:#7a6f60;
+    --apple-red:#c94234;
+    --leaf-green:#5b8c5a;
+    --line-blue:rgba(122,160,200,.28);
+    --margin-red:#f0b6ae;
+    --desk1:#dfe8d3;
+    --desk2:#c9d8bd;
+    --saw-w:22px; /* 鋸齒寬 */
+    --saw-h:11px; /* 鋸齒高 */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;
+    display:flex;justify-content:center;align-items:flex-start;
+    padding:48px 16px 64px;
+    background:linear-gradient(160deg,var(--desk1),var(--desk2));
+    font-family:"Kaiti TC","Kaiti SC","KaiTi","STKaiti","DFKai-SB","Noto Serif TC",cursive,serif;
+    color:var(--ink);
+  }
+
+  /* ===== 卡片本體（上下兩端是撕開的鋸齒邊） ===== */
+  .card{
+    position:relative;
+    width:min(560px,100%);
+    background:
+      repeating-linear-gradient(to bottom,transparent 0 30px,var(--line-blue) 30px 31px),
+      var(--paper);
+    filter:drop-shadow(0 12px 20px rgba(60,70,45,.28));
+    animation:settle .7s ease-out both;
+  }
+  @keyframes settle{
+    from{transform:translateY(-14px) rotate(-1.2deg);opacity:0}
+    to{transform:translateY(0) rotate(-.4deg);opacity:1}
+  }
+  /* 撕開的鋸齒邊：上下兩條；第二層小鋸齒錯開，讓邊緣不規則像手撕 */
+  .torn{
+    position:absolute;left:0;right:0;height:var(--saw-h);
+    background-image:
+      conic-gradient(from -45deg at 50% 100%,var(--paper) 0deg 90deg,transparent 90deg 360deg),
+      conic-gradient(from -45deg at 50% 100%,var(--paper) 0deg 90deg,transparent 90deg 360deg);
+    background-size:var(--saw-w) var(--saw-h),13px 6.5px;
+    background-position:0 0,5px 4.5px;
+  }
+  .torn-top{top:calc(-1 * var(--saw-h))}
+  .torn-bottom{
+    bottom:calc(-1 * var(--saw-h));
+    background-image:
+      conic-gradient(from 135deg at 50% 0,var(--paper) 0deg 90deg,transparent 90deg 360deg),
+      conic-gradient(from 135deg at 50% 0,var(--paper) 0deg 90deg,transparent 90deg 360deg);
+    background-size:var(--saw-w) var(--saw-h),13px 6.5px;
+    background-position:0 0,5px 0;
+  }
+
+  /* 筆記本紅 Margin 線 */
+  .margin-line{
+    position:absolute;top:6px;bottom:6px;left:44px;width:2px;
+    background:var(--margin-red);
+  }
+
+  .card-body{padding:26px 30px 22px 64px;position:relative}
+
+  /* ===== 頁首：編號戳章 + 標題 ===== */
+  .card-head{display:flex;align-items:flex-start;gap:16px}
+  .stamp{
+    flex:0 0 auto;position:relative;width:82px;height:82px;border-radius:50%;
+    border:2.5px solid var(--apple-red);
+    color:var(--apple-red);
+    transform:rotate(-8deg);
+    box-shadow:inset 0 0 0 1.5px rgba(201,66,52,.35);
+  }
+  .stamp .t1,.stamp b{
+    position:absolute;left:0;right:0;text-align:center;line-height:1.1;
+  }
+  .stamp .t1{top:18px;font-size:11px;letter-spacing:1px}
+  .stamp b{top:33px;font-size:26px;letter-spacing:0}
+  .head-text h1{
+    font-size:clamp(30px,6vw,40px);
+    letter-spacing:6px;line-height:1.15;
+  }
+  .head-text .en{
+    font-size:13px;color:var(--ink-soft);letter-spacing:3px;text-transform:uppercase;
+  }
+  .head-text .note{
+    margin-top:6px;font-size:14px;color:var(--leaf-green);
+  }
+
+  /* ===== 撕線 ===== */
+  .tear-line{
+    position:relative;
+    margin:20px -30px 22px -64px;
+    border-top:2.5px dashed #b9ab97;
+  }
+  .tear-line .scissors{
+    position:absolute;left:34px;top:-15px;font-size:20px;
+    background:var(--paper);padding:0 6px;transform:rotate(-6deg);
+  }
+  .tear-line .hint{
+    position:absolute;right:30px;top:-11px;font-size:12px;color:#a89a85;
+    background:var(--paper);padding:0 6px;letter-spacing:2px;
+  }
+
+  /* ===== 大蘋果 ===== */
+  .hero{text-align:center;margin-bottom:6px}
+  .apple-btn{
+    background:none;border:none;cursor:pointer;
+    font-size:96px;line-height:1;
+    display:inline-block;
+    transition:transform .2s;
+    animation:sway 3.4s ease-in-out infinite;
+    transform-origin:50% 90%;
+  }
+  @keyframes sway{
+    0%,100%{transform:rotate(-4deg)}
+    50%{transform:rotate(4deg)}
+  }
+  .apple-btn:hover{transform:scale(1.08)}
+  .apple-btn.bounce{animation:bounce .55s ease}
+  @keyframes bounce{
+    0%{transform:translateY(0) scale(1)}
+    35%{transform:translateY(-18px) scale(1.12) rotate(-8deg)}
+    70%{transform:translateY(0) scale(.96)}
+    100%{transform:translateY(0) scale(1)}
+  }
+  .hero-caption{font-size:13px;color:var(--ink-soft);letter-spacing:2px;margin-top:2px}
+
+  /* 冷知識小提示 */
+  .toast{
+    margin:10px auto 0;max-width:420px;
+    background:#fff6d8;border:1.5px solid #e5c76b;border-radius:10px;
+    padding:8px 14px;font-size:14px;line-height:1.6;
+    opacity:0;transform:translateY(6px);transition:.3s;
+    pointer-events:none;
+  }
+  .toast.show{opacity:1;transform:translateY(0)}
+
+  /* ===== 好處清單（可點開） ===== */
+  .sec-title{
+    font-size:17px;letter-spacing:3px;margin:18px 0 10px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .sec-title::after{content:"";flex:1;border-top:2px dotted #cbbfa9}
+  .benefits{list-style:none}
+  .benefit{
+    width:100%;text-align:left;cursor:pointer;
+    background:none;border:none;font:inherit;color:inherit;
+    display:flex;gap:12px;align-items:flex-start;
+    padding:9px 8px;border-radius:10px;
+    transition:background .2s;
+  }
+  .benefit:hover{background:rgba(91,140,90,.09)}
+  .b-num{
+    flex:0 0 24px;height:24px;margin-top:2px;border-radius:50%;
+    border:1.5px solid var(--ink-soft);color:var(--ink-soft);
+    font-size:13px;display:flex;justify-content:center;align-items:center;
+  }
+  .b-icon{
+    position:relative;flex:0 0 34px;font-size:26px;line-height:1.3;text-align:center;
+  }
+  .benefit.open .b-icon::after{ /* 紅筆圈起來 */
+    content:"";position:absolute;inset:-5px -6px;
+    border:2.5px solid var(--apple-red);
+    border-radius:52% 48% 55% 45%/48% 55% 45% 52%;
+    transform:rotate(-7deg);
+  }
+  .b-text{flex:1}
+  .b-title{display:block;font-size:17px;font-weight:700;letter-spacing:1px}
+  .b-detail{
+    display:block;font-size:14px;line-height:1.75;color:var(--ink-soft);
+    max-height:0;opacity:0;overflow:hidden;
+    transition:max-height .35s ease,opacity .3s ease,margin .3s;
+  }
+  .benefit.open .b-detail{max-height:7em;opacity:1;margin-top:4px}
+  .b-check{
+    flex:0 0 24px;margin-top:3px;font-size:18px;color:var(--apple-red);
+    opacity:0;transform:scale(.4) rotate(-20deg);transition:.25s;
+  }
+  .benefit.open .b-check{opacity:1;transform:scale(1) rotate(-8deg)}
+
+  /* ===== 營養數據小卡 ===== */
+  .nutrition{
+    margin-top:22px;
+    background:#eef4e2;
+    border:2px solid var(--leaf-green);
+    border-radius:12px;
+    padding:14px 16px 12px;
+    transform:rotate(.5deg);
+  }
+  .nutrition h2{
+    font-size:15px;letter-spacing:3px;color:var(--leaf-green);
+    display:flex;align-items:center;gap:8px;margin-bottom:10px;
+  }
+  .nutrition h2 .unit{font-size:12px;letter-spacing:1px;color:var(--ink-soft);font-weight:400}
+  .stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  }
+  .stat{
+    background:var(--paper);border-radius:8px;padding:8px 6px 6px;
+    text-align:center;border:1.5px dashed #c3d2ab;
+  }
+  .stat .v{font-size:22px;font-weight:700;color:var(--ink);line-height:1.1}
+  .stat .v small{font-size:12px;font-weight:400;color:var(--ink-soft)}
+  .stat .k{font-size:12.5px;color:var(--ink-soft);margin-top:2px;letter-spacing:1px}
+  .nutrition .foot-note{
+    margin-top:9px;font-size:12px;color:var(--ink-soft);line-height:1.6;
+  }
+
+  /* ===== 卡片底部 ===== */
+  .card-foot{
+    margin-top:20px;padding-top:12px;
+    border-top:2px dashed #cbbfa9;
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    flex-wrap:wrap;font-size:13px;color:var(--ink-soft);letter-spacing:1px;
+  }
+  .fill-line{border-bottom:1.5px solid #b9ab97;min-width:70px;display:inline-block}
+  .counter b{color:var(--apple-red);font-size:15px}
+</style>
+</head>
+<body>
+
+<main class="card" aria-label="果園筆記第 01 號：蘋果">
+  <div class="torn torn-top" aria-hidden="true"></div>
+  <div class="torn torn-bottom" aria-hidden="true"></div>
+  <div class="margin-line" aria-hidden="true"></div>
+
+  <div class="card-body">
+    <!-- 頁首 -->
+    <header class="card-head">
+      <div class="stamp" aria-label="編號 01"><span class="t1">果園筆記</span><b>01</b></div>
+      <div class="head-text">
+        <p class="en">Orchard Notebook</p>
+        <h1>蘋&nbsp;果</h1>
+        <p class="note">🌳 一天一蘋果，醫生遠離我。</p>
+      </div>
+    </header>
+
+    <!-- 撕線 -->
+    <div class="tear-line" aria-hidden="true">
+      <span class="scissors">✂️</span>
+      <span class="hint">沿虛線撕下收藏</span>
+    </div>
+
+    <!-- 大蘋果 -->
+    <section class="hero">
+      <button class="apple-btn" id="apple" title="點我看冷知識" aria-label="點一下蘋果，看一條冷知識">🍎</button>
+      <p class="hero-caption">— 點一下蘋果，有驚喜 —</p>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- 好處清單 -->
+    <h2 class="sec-title">✨ 吃蘋果的好處（點一點圈起來）</h2>
+    <ul class="benefits">
+      <li>
+        <button class="benefit" aria-expanded="false">
+          <span class="b-num">1</span>
+          <span class="b-icon">💓</span>
+          <span class="b-text">
+            <span class="b-title">護心聖品</span>
+            <span class="b-detail">果膠這種水溶性膳食纖維幫助帶走多餘膽固醇；鉀則維持正常血壓，對心血管很友善。</span>
+          </span>
+          <span class="b-check">✓</span>
+        </button>
+      </li>
+      <li>
+        <button class="benefit" aria-expanded="false">
+          <span class="b-num">2</span>
+          <span class="b-icon">🩸</span>
+          <span class="b-text">
+            <span class="b-title">穩定血糖</span>
+            <span class="b-detail">升糖指數只有約 36，膳食纖維讓糖分緩慢釋放，較不會讓血糖雲霄飛車。</span>
+          </span>
+          <span class="b-check">✓</span>
+        </button>
+      </li>
+      <li>
+        <button class="benefit" aria-expanded="false">
+          <span class="b-num">3</span>
+          <span class="b-icon">⚖️</span>
+          <span class="b-text">
+            <span class="b-title">體態管理</span>
+            <span class="b-detail">水分超過 85%、又高纖，一顆只有約 95 大卡，咀嚼時間長，飽足感來得又快又久。</span>
+          </span>
+          <span class="b-check">✓</span>
+        </button>
+      </li>
+      <li>
+        <button class="benefit" aria-expanded="false">
+          <span class="b-num">4</span>
+          <span class="b-icon">🦠</span>
+          <span class="b-text">
+            <span class="b-title">養好菌相</span>
+            <span class="b-detail">果膠是天然的益生質（prebiotic），等於幫腸道益生菌送午餐；菌相平衡，免疫力也跟著上線。</span>
+          </span>
+          <span class="b-check">✓</span>
+        </button>
+      </li>
+      <li>
+        <button class="benefit" aria-expanded="false">
+          <span class="b-num">5</span>
+          <span class="b-icon">🧠</span>
+          <span class="b-text">
+            <span class="b-title">隨時醒神</span>
+            <span class="b-detail">天然糖加維生素 C，下午三點的低潮時刻，一顆蘋果比第二杯咖啡更溫柔。</span>
+          </span>
+          <span class="b-check">✓</span>
+        </button>
+      </li>
+    </ul>
+
+    <!-- 營養數據 -->
+    <section class="nutrition" aria-label="營養數據">
+      <h2>📋 營養數據 <span class="unit">（每 100 g，帶皮生食）</span></h2>
+      <div class="stats">
+        <div class="stat"><div class="v">52<small> kcal</small></div><div class="k">卡路里</div></div>
+        <div class="stat"><div class="v">2.4<small> g</small></div><div class="k">膳食纖維</div></div>
+        <div class="stat"><div class="v">13.8<small> g</small></div><div class="k">碳水化合物</div></div>
+        <div class="stat"><div class="v">4.6<small> mg</small></div><div class="k">維生素 C</div></div>
+        <div class="stat"><div class="v">107<small> mg</small></div><div class="k">鉀</div></div>
+        <div class="stat"><div class="v">85.6<small> g</small></div><div class="k">水分</div></div>
+      </div>
+      <p class="foot-note">※ 一顆中等蘋果約 182 g ≈ 95 大卡；帶皮吃，纖維與抗氧化成分多一倍。</p>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="card-foot">
+      <span>🍏 果園筆記 No.01｜撕下這頁，把健康收進口袋</span>
+      <span class="counter">已圈選 <b id="count">0</b> / 5</span>
+      <span>品嘗員：<span class="fill-line">&nbsp;</span>　日期：<span class="fill-line">&nbsp;</span></span>
+    </footer>
+  </div>
+</main>
+
+<script>
+  // 好處：點一下圈起來、收合，並更新計數
+  const benefits = document.querySelectorAll('.benefit');
+  const countEl = document.getElementById('count');
+  benefits.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const open = btn.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      countEl.textContent = document.querySelectorAll('.benefit.open').length;
+    });
+  });
+
+  // 蘋果：點一下彈跳 + -random 冷知識
+  const facts = [
+    '🍎 蘋果和玫瑰是同一家族——薔薇科！',
+    '🍏 一顆蘋果約 85% 都是水，天然補水小確幸。',
+    '🌱 蘋果籽含微量苦杏仁苷（amygdalin），嚼起來有點苦，所以吃蘋果通常不會把籽吞下去。',
+    '🎈 蘋果會釋放乙烯，把香蕉放在旁邊，熟得更快。',
+    '🏃 蘋果不是「負卡路里食物」，只是它真的很便宜：一顆約 95 大卡。'
+  ];
+  const apple = document.getElementById('apple');
+  const toast = document.getElementById('toast');
+  let lastFact = -1, toastTimer;
+  apple.addEventListener('click', () => {
+    apple.classList.remove('bounce');
+    void apple.offsetWidth; // 重新觸發動畫
+    apple.classList.add('bounce');
+    let i;
+    do { i = Math.floor(Math.random() * facts.length); } while (i === lastFact && facts.length > 1);
+    lastFact = i;
+    toast.textContent = facts[i];
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 4000);
+  });
+</script>
+</body>
+</html>

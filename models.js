@@ -69,4 +69,10 @@ const MODELS = [
     file: "ThinkingMachines/Inkling-2-Mini/index.html", added: "2026-11-23",
     notes: ["PolyStrata 0.2.20-poly.1"],
     params: { quant: "UD-Q3_K_XL", temperature: "1.0", top_p: "1.0", top_k: 64, min_p: "0.0" } },
+  { family: "Qwen", variant: "Qwen4-35B-A3B", effort: "xhigh",
+    file: "Qwen/Qwen4-35B-A3B/UD-IQ4-XS/xhigh/apple-card.html", added: "2026-12-05",
+    notes: ["UD-IQ4-XS"] },
+  { family: "Qwen", variant: "Qwen4-35B-A3B", effort: "high",
+    file: "Qwen/Qwen4-35B-A3B/UD-IQ4-XS/high/apple-card.html", added: "2026-12-05",
+    notes: ["UD-IQ4-XS"] },
 ];
