@@ -71,8 +71,8 @@ const MODELS = [
     params: { quant: "UD-Q3_K_XL", temperature: "1.0", top_p: "1.0", top_k: 64, min_p: "0.0" } },
   { family: "Qwen", variant: "Qwen4-35B-A3B", effort: "xhigh",
     file: "Qwen/Qwen4-35B-A3B/UD-IQ4-XS/xhigh/apple-card.html", added: "2026-12-05",
-    notes: ["UD-IQ4-XS"] },
+    params: { quant: "UD-IQ4-XS", kv: "Q8_0", temperature: 1.0, top_p: 0.95, top_k: 20, min_p: 0.0, presence_penalty: 0.0, repetition_penalty: 1.0 } },
   { family: "Qwen", variant: "Qwen4-35B-A3B", effort: "high",
     file: "Qwen/Qwen4-35B-A3B/UD-IQ4-XS/high/apple-card.html", added: "2026-12-05",
-    notes: ["UD-IQ4-XS"] },
+    params: { quant: "UD-IQ4-XS", kv: "Q8_0", temperature: 1.0, top_p: 0.95, top_k: 20, min_p: 0.0, presence_penalty: 0.0, repetition_penalty: 1.0 } },
 ];
