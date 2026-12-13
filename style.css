@@ -13,6 +13,8 @@
   --accent-soft: #f6e2da;
   --tear: #c9c0aa;
   --dot: #e1d8c3;
+  --header-bg: rgba(253, 251, 247, 0.9);
+  --margin-rule: rgba(181, 67, 44, 0.28);
   --shadow: 0 1px 2px rgb(60 50 30 / 0.06), 0 8px 22px rgb(60 50 30 / 0.08);
 }
 
@@ -27,6 +29,8 @@
   --accent-soft: #3b2a22;
   --tear: #4a5142;
   --dot: #262c22;
+  --header-bg: rgba(35, 40, 32, 0.9);
+  --margin-rule: rgba(229, 138, 108, 0.3);
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
 }
 
@@ -111,7 +115,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  background: var(--header-bg);
   backdrop-filter: blur(8px);
   border-bottom: 2px dashed var(--tear);
 }
@@ -363,7 +367,7 @@ body {
   top: 0;
   bottom: 0;
   left: 2rem;
-  border-left: 2px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  border-left: 2px solid var(--margin-rule);
 }
 
 .intro h1 {
