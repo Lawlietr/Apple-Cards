@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lawlietr.github.io/Apple-Cards/sitemap.xml
