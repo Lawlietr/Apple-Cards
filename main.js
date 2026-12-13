@@ -298,7 +298,13 @@ function cardElement(m) {
   const name = document.createElement("h2");
   name.textContent = m.variant;
 
-  head.append(badge, name);
+  // Orchard-notebook stamp from the prompt: every card in this repo is an
+  // apple card, and the prompt numbers the apple page 01 — so every stub is
+  // stamped NO. 01, like the page it tears from.
+  const stamp = document.createElement("span");
+  stamp.className = "stamp";
+  stamp.textContent = "NO. 01";
+  head.append(stamp, badge, name);
 
   if (m.effort) {
     const chip = document.createElement("span");
